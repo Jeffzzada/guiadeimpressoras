@@ -3,7 +3,7 @@ name: Verificação semanal de toners (SeaTalk)
 on:
   schedule:
     # Toda segunda-feira às 09:00 BRT (12:00 UTC)
-    - cron: "0 12 * * 1"
+    - cron: "50 08 * * 1"
   workflow_dispatch:
 
 jobs:
