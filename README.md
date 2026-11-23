@@ -23,6 +23,7 @@ O projeto resolve dois fluxos do dia a dia da operação e do time de TI:
 | [`conexao.html`](conexao.html) | Administrativo | Guia de primeira conexão à rede corporativa, link de instalação de driver (Windows/macOS) e manual em PDF renderizado inline (desktop via `<embed>`, mobile via `PDF.js` em `<canvas>`). |
 | [`toner.html`](toner.html) | Administrativo | Instruções de substituição segura dos cartuchos de toner HP `W2150XC` (Preto), `W2151XC` (Ciano), `W2152XC` (Amarelo) e `W2153XC` (Magenta). |
 | [`digitalizacao.html`](digitalizacao.html) | Administrativo | Guia rápido de digitalização em lote no equipamento. |
+| [`feedback.html`](feedback.html) | Operação | Navegador interno embutido redirecionado para o formulário de feedback (Google Forms). |
 | [`estoque.html`](estoque.html) | Administrativo | Editor visual (`−` / `+`) para registrar movimentações de toners cheios por responsável, turno (`T1`, `T2`, `T3`) e observação; salva rascunho local contra fechamento acidental, exibe banner automático quando o armário da impressora está abaixo do armário de TI e registra movimentações manuais/vazios. |
 | [`login.html`](login.html) | Admin TI | Autenticação via **Google Identity Services** restrita à whitelist de administradores. |
 | [`admin.html`](admin.html) | Admin TI | Painel administrativo com expiração por inatividade (5 min), separação entre **Armário de TI · Restrito Admin** (cheios no armário de TI e vazios na sala de TI) e **Armário da Impressora · Operação**, KPIs consolidados e fila de validação (`Validar`, `Divergente`, ações em lote e estorno automático). |
@@ -65,6 +66,7 @@ Por rodar na mesma origem (`https://guiadeimpressoras.pages.dev/api`) via **Clou
 ├── conexao.html                        # Manual PDF e passo a passo de conexão/driver
 ├── toner.html                          # Guia de troca de toners
 ├── digitalizacao.html                  # Guia de digitalização em lote
+├── feedback.html                     # Formulário de feedback em navegador interno
 ├── estoque.html                        # Controle visual de toners + histórico
 ├── login.html                          # Autenticação Google OAuth para administradores
 ├── admin.html                          # Painel administrativo (Armário TI + Validações)

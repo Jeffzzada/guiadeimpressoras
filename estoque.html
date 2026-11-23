@@ -330,6 +330,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
       Estoque
     </a>
+
+    <a class="nav-tab" href="feedback.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Feedback
+    </a>
   </div>
 
   <div class="nav-end" style="gap:8px;">
@@ -366,7 +371,7 @@
           <div class="panel-title">Toners cheios — Armário da Impressora</div>
           <div class="panel-sub" id="last-updated">Carregando...</div>
         </div>
-        <button class="btn-refresh" onclick="loadEstoque(true)">
+        <button class="btn-refresh" onclick="loadEstoque(true, true)">
           <svg id="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M23 4v6h-6"/><path d="M1 20v-6h6"/>
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
@@ -818,12 +823,11 @@ async function salvarAlteracoesCheios() {
       await loadTonerPill();
     }
 
-    setEditorFeedback(
-      "ok",
-      res?.notified
-        ? "Movimentação salva na planilha! A equipe de TI foi notificada para validação."
-        : "Movimentação salva na planilha para validação do administrador."
-    );
+    const msgSync = res?.notified
+      ? "Movimentação salva na planilha! A equipe de TI foi notificada para validação."
+      : "Movimentação salva na planilha para validação do administrador.";
+    setEditorFeedback("ok", msgSync);
+    showSyncToast("Sincronização realizada!", "Alteração gravada e contador atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + ".");
   } catch (err) {
     isEditorSaving = false;
     saveEditorDraft(false);
@@ -836,19 +840,27 @@ async function salvarAlteracoesCheios() {
 }
 
 /* ── ESTOQUE ── */
-async function loadEstoque(force = false) {
+async function loadEstoque(force = false, notifyUser = false) {
   const icon = document.getElementById("refresh-icon");
   icon.classList.add("spinning");
 
   try {
     const data = await fetchTonerData(force);
     aplicarEstoqueNaTela(data);
+    loadTonerPill();
     renderLog();
+    if (notifyUser && typeof showSyncToast === "function") {
+      const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      showSyncToast("Sincronização realizada!", `Contador do armário conferido com a planilha às ${hora}.`);
+    }
   } catch {
     document.getElementById("cheios-grid").innerHTML =
       `<div style="grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:24px;">Erro ao carregar toners. Verifique a conexão.</div>`;
     document.getElementById("estoque-tbody").innerHTML =
       `<tr><td colspan="5" style="text-align:center;color:var(--ink-soft);padding:24px;">Erro ao carregar. Verifique a conexão.</td></tr>`;
+    if (notifyUser && typeof showSyncToast === "function") {
+      showSyncToast("Falha na sincronização", "Não foi possível consultar a planilha. Tente novamente.", "error");
+    }
   }
   setTimeout(() => icon.classList.remove("spinning"), 600);
 }
@@ -901,7 +913,8 @@ function renderEstoque(data) {
   }).join("");
 
   const up = data[0]?.updated ? new Date(data[0].updated).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "—";
-  document.getElementById("last-updated").textContent = `Última sincronização: ${up}`;
+  const syncHora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  document.getElementById("last-updated").textContent = `Última movimentação: ${up} · Sincronizado às ${syncHora}`;
 }
 
 /* ── LOG (5 sessões mais recentes agrupadas) ── */
@@ -1081,6 +1094,10 @@ async function submeterMovimentacao() {
       await loadTonerPill();
     }
     fecharModal();
+    if (typeof showSyncToast === "function") {
+      const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      showSyncToast("Sincronização realizada!", `Movimentação registrada e contador atualizado às ${hora}.`);
+    }
   } catch (err) {
     setModalError(err?.message || "Erro ao registrar. Verifique a conexão com o servidor.");
   }

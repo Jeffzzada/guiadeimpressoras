@@ -573,7 +573,7 @@
           <button type="button" class="btn-danger-outline" id="btn-zerar-estoque" onclick="zerarEstoque(this)">
             Zerar estoque
           </button>
-          <button class="btn-refresh" onclick="carregarPainel()">
+          <button class="btn-refresh" onclick="carregarPainel(true)">
           <svg id="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M23 4v6h-6"/><path d="M1 20v-6h6"/>
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
@@ -1156,7 +1156,11 @@ function createContagemTIController(cfg) {
           itens: ctrl.valores
         });
         ctrl.dirty = false;
-        statusEl.textContent = "Sincronizado com o Google Sheets";
+        const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        statusEl.textContent = `Sincronizado com o Google Sheets às ${hora}`;
+        if (typeof showSyncToast === "function") {
+          showSyncToast("Sincronização realizada!", `Contagem salva na planilha às ${hora}.`);
+        }
         if (typeof cfg.onAfterSave === "function") cfg.onAfterSave(res);
       } catch (err) {
         if (handleAuthError(err)) return;
@@ -1235,22 +1239,34 @@ window.addEventListener("beforeunload", e => {
   }
 });
 
-async function carregarPainel() {
+async function carregarPainel(notifyUser = false) {
   const icon = document.getElementById("refresh-icon");
   icon.classList.add("spinning");
 
   await Promise.all([atualizarKpisEstoque(), armarioTICtrl.carregar(), vaziosTICtrl.carregar()]);
 
+  let logOk = false;
   try {
     const data = await apiGet("getLog");
     if (!Array.isArray(data)) throw new Error("Resposta inválida do histórico.");
     logs = data;
+    logOk = true;
+    const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     document.getElementById("admin-sync-status").textContent =
-      `Sincronizado · ${logs.length} registro${logs.length !== 1 ? "s" : ""} carregado${logs.length !== 1 ? "s" : ""}`;
+      `Sincronizado às ${hora} · ${logs.length} registro${logs.length !== 1 ? "s" : ""} carregado${logs.length !== 1 ? "s" : ""}`;
   } catch (err) {
     logs = [];
     document.getElementById("admin-sync-status").textContent =
       `Não foi possível carregar o histórico: ${err.message || "erro de conexão"}`;
+  }
+
+  if (notifyUser && typeof showSyncToast === "function") {
+    if (logOk) {
+      const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      showSyncToast("Sincronização realizada!", `Painel e contadores atualizados às ${hora}.`);
+    } else {
+      showSyncToast("Sincronização parcial", "Não foi possível atualizar o histórico de movimentações.", "error");
+    }
   }
 
   renderTabela();

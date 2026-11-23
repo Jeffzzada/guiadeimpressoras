@@ -347,6 +347,75 @@ video.player, iframe.player {
   .index-grid { grid-template-columns: 1fr; }
 }
 
+/* ── SYNC TOAST POP-UP ── */
+.sync-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 320;
+  max-width: 360px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--success);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.sync-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.sync-toast.error {
+  border-left-color: #C0392B;
+}
+.sync-toast-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--success-bg);
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.sync-toast.error .sync-toast-icon {
+  background: #FDECEA;
+  color: #C0392B;
+}
+.sync-toast-icon svg { width: 12px; height: 12px; }
+.sync-toast-body { flex: 1; min-width: 0; }
+.sync-toast-title { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.sync-toast-detail { font-size: 12px; color: var(--ink-soft); margin-top: 2px; line-height: 1.4; }
+.sync-toast-close {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+.sync-toast-close:hover { color: var(--ink); }
+
+@media (max-width: 560px) {
+  .sync-toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    max-width: none;
+  }
+}
+
 /* ── UTILS ── */
 @keyframes spin { to { transform: rotate(360deg); } }
 .spinning { animation: spin 0.6s linear; }

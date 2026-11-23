@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/assets/shopee.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feedback · Shopee TI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .browser-shell {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .browser-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .browser-url {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-mid);
+    overflow: hidden;
+  }
+  .browser-url svg {
+    width: 13px;
+    height: 13px;
+    color: var(--success);
+    flex-shrink: 0;
+  }
+  .browser-url span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .browser-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .browser-viewport {
+    position: relative;
+    background: var(--white);
+    min-height: 760px;
+  }
+  .browser-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 13px;
+    z-index: 2;
+  }
+  .browser-loading.hidden { display: none; }
+  .feedback-iframe {
+    width: 100%;
+    height: 760px;
+    border: 0;
+    display: block;
+    background: #FFFFFF;
+  }
+  .browser-footer {
+    padding: 10px 14px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .browser-footer a {
+    color: var(--shopee);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .browser-footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 760px) {
+    .browser-viewport { min-height: 70dvh; }
+    .feedback-iframe { height: 70dvh; min-height: 520px; }
+    .browser-actions { width: 100%; }
+    .browser-actions .btn-refresh,
+    .browser-actions .btn-dl { flex: 1; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="topnav-brand" href="index.html">
+    <div class="shopee-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">Shopee TI</div>
+      <div class="brand-device">HP Color</div>
+    </div>
+  </a>
+
+  <div class="nav-tabs">
+    <a class="nav-tab" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Início
+    </a>
+    <a class="nav-tab" href="conexao.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Conexão
+    </a>
+    <a class="nav-tab" href="toner.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg>
+      Troca de Toner
+    </a>
+    <a class="nav-tab" href="digitalizacao.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+      Digitalização
+    </a>
+    <a class="nav-tab" href="estoque.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      Estoque
+    </a>
+    <a class="nav-tab active" href="feedback.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Feedback
+    </a>
+  </div>
+
+  <div class="nav-end">
+    <a class="toner-pill" href="estoque.html" id="toner-pill">
+      <span class="pill-dot"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      Estoque de toners
+    </a>
+  </div>
+</nav>
+
+<main class="page">
+
+  <div class="page-header">
+    <div class="page-eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Canal de melhorias
+    </div>
+    <h1 class="page-title">Feedback</h1>
+    <p class="page-desc">Envie sugestões, relate dificuldades com a impressora ou avalie este portal diretamente pelo navegador interno abaixo.</p>
+  </div>
+
+  <div class="alert alert-info">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span>Caso o formulário solicite login corporativo do Google e não carregue dentro da guia, clique em <strong>Abrir em nova aba</strong> na barra abaixo.</span>
+  </div>
+
+  <div class="browser-shell">
+    <div class="browser-toolbar">
+      <div class="browser-url" title="https://forms.gle/Bd4eVJnF9a4Y2W9h9">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>https://forms.gle/Bd4eVJnF9a4Y2W9h9</span>
+      </div>
+      <div class="browser-actions">
+        <button type="button" class="btn-refresh" onclick="recarregarFormulario()">
+          <svg id="reload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Recarregar
+        </button>
+        <a class="btn-dl" href="https://forms.gle/Bd4eVJnF9a4Y2W9h9" target="_blank" rel="noopener noreferrer">
+          Abrir em nova aba
+        </a>
+      </div>
+    </div>
+
+    <div class="browser-viewport">
+      <div class="browser-loading" id="browser-loading">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin 1s linear infinite"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        <span>Carregando formulário de feedback...</span>
+      </div>
+      <iframe
+        id="feedback-frame"
+        class="feedback-iframe"
+        title="Formulário de Feedback — Shopee TI"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSfZH2MuEC9ghTc3dF99z8BzFzrrj4fpAl2FKn_Yq45fBYP4xA/viewform?embedded=true"
+        loading="eager"
+        referrerpolicy="no-referrer-when-downgrade"
+      >Carregando formulário…</iframe>
+    </div>
+
+    <div class="browser-footer">
+      <span>Google Forms · Navegador interno</span>
+      <a href="https://forms.gle/Bd4eVJnF9a4Y2W9h9" target="_blank" rel="noopener noreferrer">Não carregou? Abrir link direto</a>
+    </div>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+<script>
+const FORM_EMBED_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfZH2MuEC9ghTc3dF99z8BzFzrrj4fpAl2FKn_Yq45fBYP4xA/viewform?embedded=true";
+const frameEl = document.getElementById("feedback-frame");
+const loadingEl = document.getElementById("browser-loading");
+
+frameEl.addEventListener("load", () => {
+  loadingEl.classList.add("hidden");
+});
+
+setTimeout(() => {
+  loadingEl.classList.add("hidden");
+}, 5000);
+
+function recarregarFormulario() {
+  const icon = document.getElementById("reload-icon");
+  icon.classList.add("spinning");
+  loadingEl.classList.remove("hidden");
+  frameEl.src = FORM_EMBED_URL;
+  setTimeout(() => icon.classList.remove("spinning"), 600);
+}
+</script>
+</body>
+</html>

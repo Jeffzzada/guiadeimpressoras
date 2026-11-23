@@ -142,6 +142,47 @@ async function loadTonerPill() {
   } catch { /* silencioso — pill fica cinza */ }
 }
 
+/* ── SYNC POP-UP TOAST ── */
+let _syncToastTimer = null;
+
+function showSyncToast(title, detail = "", type = "ok") {
+  if (typeof document === "undefined" || !document.body) return;
+  let toast = document.getElementById("sync-toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "sync-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+  }
+
+  const isErr = type === "error";
+  const iconSvg = isErr
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  toast.className = `sync-toast ${isErr ? "error" : "ok"}`;
+  toast.innerHTML = `
+    <div class="sync-toast-icon" aria-hidden="true">${iconSvg}</div>
+    <div class="sync-toast-body">
+      <div class="sync-toast-title">${escapeHtml(title)}</div>
+      ${detail ? `<div class="sync-toast-detail">${escapeHtml(detail)}</div>` : ""}
+    </div>
+    <button type="button" class="sync-toast-close" aria-label="Fechar aviso">×</button>
+  `;
+  toast.querySelector(".sync-toast-close").addEventListener("click", () => {
+    toast.classList.remove("show");
+  });
+
+  // Reinicia transição mesmo em cliques consecutivos
+  void toast.offsetWidth;
+  toast.classList.add("show");
+  clearTimeout(_syncToastTimer);
+  _syncToastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 4000);
+}
+
 /* ── INIT ── */
 document.addEventListener("DOMContentLoaded", () => {
   setActiveNav();
